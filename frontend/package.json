@@ -7,8 +7,7 @@
     "build": "vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "start": "node server.js",
-    "dev": "node server.js"
+    "dev": "vite"
   },
   "dependencies": {
     "react": "^19.3.1",
