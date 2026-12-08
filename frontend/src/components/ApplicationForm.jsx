@@ -1,6 +1,8 @@
 
 import { useState } from 'react';
 import { apiUrl } from '../api';
+import { useNavigate } from 'react-router-dom';
+
 
 function ApplicationForm({ jobId }) {
   const [coverLetter, setCoverLetter] = useState('');
@@ -9,7 +11,7 @@ function ApplicationForm({ jobId }) {
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
 
-
+const navigate = useNavigate();
 
 
   const handleSubmit = async (e) => {
@@ -59,7 +61,8 @@ function ApplicationForm({ jobId }) {
       setCoverLetter('');
       setResume(null);
       e.target.reset();
-      window.location.href = "/my-applications";
+      navigate("/my-applications");
+      
 
     } catch (err) {
       setError(err.message);
