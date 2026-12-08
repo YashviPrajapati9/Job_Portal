@@ -1,6 +1,7 @@
 
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
+import { apiUrl } from '../api';
 
 function AddJob() {
   const navigate = useNavigate();
@@ -58,7 +59,7 @@ function AddJob() {
     try {
       setLoading(true);
 
-      const response = await fetch('http://localhost:5000/api/jobs', {
+      const response = await fetch(apiUrl('/api/jobs'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

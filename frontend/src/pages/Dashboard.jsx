@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { apiUrl } from '../api';
 
 function Dashboard() {
   const [user, setUser] = useState(null);
@@ -13,7 +14,7 @@ function Dashboard() {
         const token = localStorage.getItem('token');
 
         const response = await fetch(
-          'http://localhost:5000/api/auth/profile',
+          apiUrl('/api/auth/profile'),
           {
             method: 'GET',
             headers: {

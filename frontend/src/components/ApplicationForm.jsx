@@ -1,5 +1,6 @@
 
 import { useState } from 'react';
+import { apiUrl } from '../api';
 
 function ApplicationForm({ jobId }) {
   const [coverLetter, setCoverLetter] = useState('');
@@ -38,7 +39,7 @@ function ApplicationForm({ jobId }) {
       setLoading(true);
 
       const response = await fetch(
-        'http://localhost:5000/api/applications/apply',
+        apiUrl('/api/applications/apply'),
         {
           method: 'POST',
           headers: {

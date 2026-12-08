@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { apiUrl } from '../api';
 
 function Jobs() {
   const [jobs, setJobs] = useState([]);
@@ -10,7 +11,7 @@ function Jobs() {
   useEffect(() => {
     const fetchJobs = async () => {
       try {
-        const response = await fetch('http://localhost:5000/api/jobs');
+        const response = await fetch(apiUrl('/api/jobs'));
         const data = await response.json();
 
         if (!response.ok) {

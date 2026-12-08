@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from 'react';
+import { apiUrl } from '../api';
 
 function AdminApplications() {
   const [applications, setApplications] = useState([]);
@@ -11,7 +12,7 @@ function AdminApplications() {
       const token = localStorage.getItem('token');
 
       const response = await fetch(
-        'http://localhost:5000/api/applications/admin/all',
+        apiUrl('/api/applications/admin/all'),
         {
           headers: {
             Authorization: `Bearer ${token}`
@@ -42,7 +43,7 @@ function AdminApplications() {
       const token = localStorage.getItem('token');
 
       const response = await fetch(
-        `http://localhost:5000/api/applications/admin/${applicationId}/status`,
+        apiUrl(`/api/applications/admin/${applicationId}/status`),
         {
           method: 'PUT',
           headers: {
@@ -138,7 +139,7 @@ function AdminApplications() {
                         const token = localStorage.getItem('token');
 
                         const response = await fetch(
-                            `http://localhost:5000/api/applications/admin/${application._id}/resume`,
+                            apiUrl(`/api/applications/admin/${application._id}/resume`),
                         {
                             headers: {
                             Authorization: `Bearer ${token}`

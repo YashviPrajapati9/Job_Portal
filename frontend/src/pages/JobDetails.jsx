@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import ApplicationForm from '../components/ApplicationForm';
+import { apiUrl } from '../api';
 
 function JobDetails() {
   const { id } = useParams();
@@ -13,7 +14,7 @@ function JobDetails() {
     const fetchJobDetails = async () => {
       try {
         const response = await fetch(
-          `http://localhost:5000/api/jobs/${id}`
+          apiUrl(`/api/jobs/${id}`)
         );
 
         const data = await response.json();

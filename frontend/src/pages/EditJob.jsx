@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
+import { apiUrl } from '../api';
 
 function EditJob() {
   const { id } = useParams();
@@ -30,7 +31,7 @@ function EditJob() {
     const fetchJob = async () => {
       try {
         const response = await fetch(
-          `http://localhost:5000/api/jobs/${id}`
+          apiUrl(`/api/jobs/${id}`)
         );
 
         const data = await response.json();
@@ -100,7 +101,7 @@ function EditJob() {
       };
 
       const response = await fetch(
-        `http://localhost:5000/api/jobs/${id}`,
+        apiUrl(`/api/jobs/${id}`),
         {
           method: 'PUT',
           headers: {

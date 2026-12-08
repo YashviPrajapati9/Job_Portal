@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { apiUrl } from '../api';
 
 function ManageJobs() {
   const [jobs, setJobs] = useState([]);
@@ -10,7 +11,7 @@ function ManageJobs() {
   // Fetch all jobs
   const fetchJobs = async () => {
     try {
-      const response = await fetch('http://localhost:5000/api/jobs');
+      const response = await fetch(apiUrl('/api/jobs'));
       const data = await response.json();
 
       if (!response.ok) {
@@ -39,7 +40,7 @@ function ManageJobs() {
       const token = localStorage.getItem('token');
 
       const response = await fetch(
-        `http://localhost:5000/api/jobs/${jobId}`,
+        apiUrl(`/api/jobs/${jobId}`),
         {
           method: 'DELETE',
           headers: {
